@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Поиск товаров в TechStore">
+    <title>Іздеу - TechStore.kz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Дополнительные стили для страницы поиска */
+        .search-results {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .search-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .search-header h2 {
+            color: var(--primary-color);
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .search-query {
+            font-size: 18px;
+            color: var(--text-light);
+        }
+
+        .search-query strong {
+            color: var(--primary-color);
+        }
+
+        .result-item {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .result-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .result-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .result-title a {
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .result-title a:hover {
+            color: var(--primary-color);
+        }
+
+        .result-description {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .result-link {
+            display: inline-block;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 20px;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .result-link:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .no-results i {
+            font-size: 64px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .no-results h3 {
+            font-size: 24px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .no-results p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            color: var(--text-light);
+        }
+
+        .results-count {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><span class="logo-tech">Tech</span><span class="logo-store">Store</span></h1>
+            <p class="tagline">Сапалы техника - Сенімді сервис</p>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Басты бет</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="contacts.html">Байланыс</a></li>
+                </ul>
+            </nav>
+            
+            <!-- 📘 Форма поиска с автозаполнением -->
+            <form action="search.html" method="get" class="search-form">
+                <input type="search" name="query" id="search-input" placeholder="Тауарды іздеу..." required value="">
+                <button type="submit" aria-label="Іздеу"><i class="fas fa-search"></i></button>
+            </form>
+            
+            <button id="theme-toggle" class="theme-btn" aria-label="Тақырыпты ауыстыру">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="search-results">
+            <div class="search-header">
+                <h2>Іздеу нәтижелері 🔍</h2>
+                <p class="search-query">Сіз іздедіңіз: <strong id="query-text"></strong></p>
+            </div>
+            
+            <div class="results-count" id="results-count"></div>
+            
+            <div id="results-container" class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Іздеу...
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>TechStore</h4>
+                    <p>Сапалы техника және гаджеттер 2020 жылдан бері</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Байланыс</h4>
+                    <p><i class="fas fa-phone"></i> +7 (777) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@techstore.kz</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Әлеуметтік желілер</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TechStore.kz. Барлық құқықтар қорғалған.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scroll-top" class="scroll-top-btn" aria-label="Жоғары көтерілу">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 📘 Глава 13 Metanit: Простой поиск без внешних библиотек
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Получаем поисковый запрос из URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const query = urlParams.get('query') || '';
+            
+            // Отображаем запрос
+            const queryText = document.getElementById('query-text');
+            const searchInput = document.getElementById('search-input');
+            
+            if (query) {
+                queryText.textContent = query;
+                searchInput.value = query;
+            }
+            
+            const resultsContainer = document.getElementById('results-container');
+            const resultsCount = document.getElementById('results-count');
+            
+            if (!query) {
+                resultsContainer.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>Іздеу сұрауын енгізіңіз</h3>
+                        <p>Жоғарыдағы іздеу өрісінде тауар атауын немесе кілт сөзді енгізіңіз</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // База данных товаров (имитация загрузки из JSON)
+            const searchData = [
+                {
+                    title: "ZOWIE EC2-c қара тышқан",
+                    description: "Кәсіби киберспорт тышқаны, жоғары DPI сезімталдығымен. PixArt 3370 сенсор, 3200 DPI, 70г салмақ.",
+                    url: "product.html?id=1",
+                    category: "mouse",
+                    price: "35 000 ₸"
+                },
+                {
+                    title: "VGN Dragonfly F1 Pro Max қара тышқан",
+                    description: "Сымсыз ойын тышқаны, ультражеңіл дизайнмен. RGB жарықтандыру, 59г салмақ, аккумулятор 80 сағат.",
+                    url: "product.html?id=2",
+                    category: "mouse",
+                    price: "35 000 ₸"
+                },
+                {
+                    title: "Colmi P28 Plus ақылды сағат алтын-бежевый",
+                    description: "Фитнес-трекер және денсаулық мониторингі. AMOLED дисплей, жүрек соғысын өлшеу, GPS.",
+                    url: "product.html?id=3",
+                    category: "watch",
+                    price: "15 000 ₸"
+                },
+                {
+                    title: "Colmi P28 Plus ақылды сағат күміс",
+                    description: "Премиум дизайн, металл корпус. Су өткізбейтін, спорт режимдері, ұзақ зарядтау.",
+                    url: "product.html?id=4",
+                    category: "watch",
+                    price: "16 500 ₸"
+                },
+                {
+                    title: "Logitech G Pro Wireless тышқан",
+                    description: "Кәсіби киберспорт тышқаны. HERO 25K сенсор, сымсыз, PowerPlay қолдауы.",
+                    url: "product.html?id=5",
+                    category: "mouse",
+                    price: "42 000 ₸"
+                },
+                {
+                    title: "Keychron K2 механикалық пернетақта",
+                    description: "RGB жарықтандыру, Gateron қызыл батырмалар. Bluetooth және сымды режим.",
+                    url: "product.html?id=6",
+                    category: "keyboard",
+                    price: "28 000 ₸"
+                },
+                {
+                    title: "Xiaomi Mi Band 8 Pro ақылды білезік",
+                    description: "Үлкен экран, GPS навигация. 150+ спорт режимі, денсаулық мониторингі.",
+                    url: "product.html?id=7",
+                    category: "watch",
+                    price: "18 000 ₸"
+                },
+                {
+                    title: "Royal Kludge RK61 пернетақта",
+                    description: "60% пішімі, Bluetooth қосылу. Компактілі дизайн, RGB, механикалық батырмалар.",
+                    url: "product.html?id=8",
+                    category: "keyboard",
+                    price: "22 500 ₸"
+                },
+                {
+                    title: "Басты бет - TechStore",
+                    description: "Қазақстан бойынша жылдам жеткізілетін техникалық жабдықтар мен гаджеттердің онлайн-дүкені.",
+                    url: "index.html",
+                    category: "page"
+                },
+                {
+                    title: "Каталог тауарлар",
+                    description: "Толық каталог: тышқандар, пернетақталар, ақылды сағаттар және басқа гаджеттер.",
+                    url: "catalog.html",
+                    category: "page"
+                },
+                {
+                    title: "Байланыс - Бізбен хабарласыңыз",
+                    description: "Контактная информация TechStore. Телефон, email, мекенжай, жұмыс кестесі.",
+                    url: "contacts.html",
+                    category: "page"
+                }
+            ];
+
+            // Простой поиск (без библиотек)
+            function simpleSearch(data, searchQuery) {
+                const lowerQuery = searchQuery.toLowerCase();
+                
+                return data.filter(item => {
+                    const titleMatch = item.title.toLowerCase().includes(lowerQuery);
+                    const descMatch = item.description.toLowerCase().includes(lowerQuery);
+                    const categoryMatch = item.category && item.category.toLowerCase().includes(lowerQuery);
+                    
+                    return titleMatch || descMatch || categoryMatch;
+                });
+            }
+
+            // Выполняем поиск
+            setTimeout(() => {
+                const results = simpleSearch(searchData, query);
+                
+                // Отображаем результаты
+                if (results.length === 0) {
+                    resultsContainer.innerHTML = `
+                        <div class="no-results">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <h3>Ештеңе табылмады</h3>
+                            <p>Сұрау бойынша "<strong>${query}</strong>" ештеңе табылмады.</p>
+                            <p>Іздеу сұрауын өзгертіп көріңіз немесе <a href="catalog.html" class="result-link">каталогты қараңыз</a></p>
+                        </div>
+                    `;
+                    resultsCount.style.display = 'none';
+                } else {
+                    resultsCount.textContent = `Табылды: ${results.length} нәтиже`;
+                    
+                    let html = '';
+                    results.forEach(item => {
+                        // Подсвечиваем найденное слово
+                        const highlightedTitle = highlightText(item.title, query);
+                        const highlightedDesc = highlightText(item.description.substring(0, 150), query);
+                        
+                        html += `
+                            <div class="result-item">
+                                <div class="result-title">
+                                    <a href="${item.url}">${highlightedTitle}</a>
+                                </div>
+                                <p class="result-description">${highlightedDesc}...</p>
+                                ${item.price ? `<p style="font-weight: bold; color: var(--primary-color); margin-bottom: 10px;">${item.price}</p>` : ''}
+                                <a href="${item.url}" class="result-link">
+                                    <i class="fas fa-arrow-right"></i> Көру
+                                </a>
+                            </div>
+                        `;
+                    });
+                    
+                    resultsContainer.innerHTML = html;
+                }
+            }, 300); // Имитация загрузки
+
+            // Функция подсветки найденного текста
+            function highlightText(text, query) {
+                const regex = new RegExp(`(${query})`, 'gi');
+                return text.replace(regex, '<mark style="background-color: yellow; padding: 2px 4px; border-radius: 3px;">$1</mark>');
+            }
+        });
+    </script>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Подробная информация о товаре">
+    <title>Тауар - TechStore.kz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><span class="logo-tech">Tech</span><span class="logo-store">Store</span></h1>
+            <p class="tagline">Сапалы техника - Сенімді сервис</p>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Басты бет</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="contacts.html">Байланыс</a></li>
+                </ul>
+            </nav>
+            
+            <form action="search.html" method="get" class="search-form">
+                <input type="search" name="query" placeholder="Тауарды іздеу..." required>
+                <button type="submit" aria-label="Іздеу"><i class="fas fa-search"></i></button>
+            </form>
+            
+            <button id="theme-toggle" class="theme-btn" aria-label="Тақырыпты ауыстыру">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="product-detail">
+            <div class="container">
+                <nav class="breadcrumb">
+                    <a href="index.html">Басты бет</a> / 
+                    <a href="catalog.html">Каталог</a> / 
+                    <span id="product-title">Тауар</span>
+                </nav>
+
+                <div class="product-layout">
+                    <div class="product-gallery">
+                        <div class="main-image">
+                            <img id="main-product-image" src="" alt="">
+                            <span class="badge" id="badge"></span>
+                        </div>
+                        <div class="thumbnail-gallery">
+                            <img src="" alt="" class="thumbnail active" onclick="changeImage(this)">
+                            <img src="" alt="" class="thumbnail" onclick="changeImage(this)">
+                            <img src="" alt="" class="thumbnail" onclick="changeImage(this)">
+                        </div>
+                    </div>
+
+                    <div class="product-details">
+                        <h2 id="product-name"></h2>
+                        
+                        <div class="product-rating">
+                            <span class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </span>
+                            <span class="rating-text">4.5/5 (128 пікір)</span>
+                        </div>
+
+                        <p class="product-price">
+                            <span class="current-price" id="product-price"></span>
+                        </p>
+
+                        <div class="product-status">
+                            <span class="in-stock"><i class="fas fa-check-circle"></i> Қоймада бар</span>
+                        </div>
+
+                        <p class="product-description-text" id="product-desc"></p>
+
+                        <div class="specifications">
+                            <h3>Сипаттамалары</h3>
+                            <table class="specs-table" id="specs-table"></table>
+                        </div>
+
+                        <div class="product-actions">
+                            <div class="quantity-selector">
+                                <button class="qty-btn" id="decrease-qty">-</button>
+                                <input type="number" id="quantity" value="1" min="1" max="10" readonly>
+                                <button class="qty-btn" id="increase-qty">+</button>
+                            </div>
+                            <button class="btn-primary add-to-cart">
+                                <i class="fas fa-shopping-cart"></i> Себетке қосу
+                            </button>
+                        </div>
+
+                        <div class="product-features">
+                            <div class="feature">
+                                <i class="fas fa-truck"></i>
+                                <span>Тегін жеткізу 10 000₸-тен</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Ресми кепілдік 2 жыл</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-undo"></i>
+                                <span>14 күн ішінде қайтару</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-tabs">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="description">Сипаттама</button>
+                        <button class="tab-btn" data-tab="specs">Сипаттамалары</button>
+                        <button class="tab-btn" data-tab="reviews">Пікірлер</button>
+                    </div>
+
+                    <div class="tabs-content">
+                        <div class="tab-panel active" id="description">
+                            <h3>Толық сипаттама</h3>
+                            <p id="full-desc"></p>
+                        </div>
+
+                        <div class="tab-panel" id="specs">
+                            <h3>Техникалық сипаттамалары</h3>
+                            <table class="specs-table full" id="full-specs"></table>
+                        </div>
+
+                        <div class="tab-panel" id="reviews">
+                            <h3>Пікірлер</h3>
+                            <div class="reviews-summary">
+                                <div class="rating-overview">
+                                    <span class="big-rating">4.5</span>
+                                    <div class="stars-big">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <p>128 пікір негізінде</p>
+                                </div>
+                            </div>
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <strong>Асет Қ.</strong>
+                                    <span class="review-date">15.10.2024</span>
+                                </div>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p>Тамаша тышқан! CS2-де ойнауға өте ыңғайлы.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>TechStore</h4>
+                    <p>Сапалы техника және гаджеттер 2020 жылдан бері</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Байланыс</h4>
+                    <p><i class="fas fa-phone"></i> +7 (777) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@techstore.kz</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Әлеуметтік желілер</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 TechStore.kz. Барлық құқықтар қорғалған.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scroll-top" class="scroll-top-btn" aria-label="Жоғары көтерілу">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+
+            const products = {
+                '1': {
+                    name: 'ZOWIE EC2-c қара тышқан',
+                    price: '35 000 ₸',
+                    desc: 'ZOWIE EC2-c - кәсіби киберспортшыларға арналған эргономикалық тышқан.',
+                    image: 'https://resources.cdn-kaspi.kz/img/m/p/hb3/hc3/86367583338526.jpg?format=gallery-medium',
+                    badge: 'Жаңа',
+                    specs: [
+                        ['Сенсор', 'PixArt 3370'],
+                        ['DPI', '400 - 3200'],
+                        ['Батырмалар саны', '5'],
+                        ['Салмағы', '70 г'],
+                        ['Қосылу', 'USB Type-C']
+                    ]
+                },
+                '2': {
+                    name: 'VGN Dragonfly F1 Pro Max',
+                    price: '35 000 ₸',
+                    desc: 'Сымсыз ойын тышқаны, ультражеңіл дизайнмен.',
+                    image: 'https://resources.cdn-kaspi.kz/img/m/p/hf9/h8a/84458831872030.jpg?format=gallery-medium',
+                    badge: 'Хит',
+                    specs: [
+                        ['Сенсор', 'PAW3395'],
+                        ['DPI', 'до 26000'],
+                        ['Салмағы', '59 г'],
+                        ['Батарея', '80 сағат']
+                    ]
+                },
+                '3': {
+                    name: 'Colmi P28 Plus алтын',
+                    price: '15 000 ₸',
+                    oldPrice: '18 750 ₸',
+                    desc: 'Фитнес-трекер және денсаулық мониторингі.',
+                    image: 'https://resources.cdn-kaspi.kz/img/m/p/hf5/hed/64420698554398.jpg?format=gallery-medium',
+                    badge: '-20%',
+                    specs: [
+                        ['Дисплей', 'AMOLED'],
+                        ['Су өткізбейтін', 'IP67'],
+                        ['Жүрек соғысы', 'Иә']
+                    ]
+                },
+                '4': {
+                    name: 'Colmi P28 Plus күміс',
+                    price: '16 500 ₸',
+                    desc: 'Премиум дизайн, металл корпус.',
+                    image: 'https://resources.cdn-kaspi.kz/img/m/p/hfe/h76/86151118127134.jpg?format=gallery-medium',
+                    specs: [
+                        ['Корпус', 'Металл'],
+                        ['Су өткізбейтін', 'Иә'],
+                        ['Батарея', '14 күн']
+                    ]
+                },
+                '5': {
+                    name: 'Logitech G Pro Wireless',
+                    price: '42 000 ₸',
+                    desc: 'Кәсіби киберспорт тышқаны.',
+                    image: 'https://resources.cdn-kaspi.kz/img/m/p/h92/hdc/63752581840926.jpg?format=gallery-medium',
+                    specs: [
+                        ['Сенсор', 'HERO 25K'],
+                        ['Сымсыз', 'Иә'],
+                        ['Салмағы', '80 г']
+                    ]
+                },
+                '6': {
+                    name: 'Keychron K2 механикалық',
+                    price: '28 000 ₸',
+                    desc: 'RGB жарықтандыру, Gateron қызыл батырмалар.',
+                    image: 'https://resources.cdn-kaspi.kz/img/m/p/hf7/h52/64939351539742.jpg?format=gallery-medium',
+                    specs: [
+                        ['Пішім', '75%'],
+                        ['Bluetooth', 'Иә'],
+                        ['Батырмалар', 'Gateron Red']
+                    ]
+                },
+                '7': {
+                    name: 'Xiaomi Mi Band 8 Pro',
+                    price: '18 000 ₸',
+                    desc: 'Үлкен экран, GPS навигация.',
+                    image: 'https://resources.cdn-kaspi.kz/img/m/p/pb1/p1a/67601475.bin?format=gallery-medium',
+                    specs: [
+                        ['GPS', 'Иә'],
+                        ['Экран', '1.74" AMOLED'],
+                        ['Спорт режимдері', '150+']
+                    ]
+                },
+                '8': {
+                    name: 'Royal Kludge RK61',
+                    price: '22 500 ₸',
+                    desc: '60% пішімі, Bluetooth қосылу.',
+                    image: 'https://resources.cdn-kaspi.kz/img/m/p/h7e/h7e/65137363648542.jpg?format=gallery-medium',
+                    specs: [
+                        ['Пішім', '60%'],
+                        ['Bluetooth', 'Иә'],
+                        ['RGB', 'Иә']
+                    ]
+                }
+            };
+
+            if (products[productId]) {
+                const p = products[productId];
+                document.getElementById('product-name').textContent = p.name;
+                document.getElementById('product-title').textContent = p.name;
+                document.getElementById('main-product-image').src = p.image;
+                document.getElementById('product-price').textContent = p.price;
+                document.getElementById('product-desc').textContent = p.desc;
+                document.getElementById('full-desc').textContent = p.desc + ' ' + (p.fullDesc || '');
+                document.getElementById('badge').textContent = p.badge || '';
+                document.getElementById('badge').style.display = p.badge ? 'block' : 'none';
+
+                const thumbnails = document.querySelectorAll('.thumbnail');
+                thumbnails.forEach(img => img.src = p.image);
+
+                const specsTable = document.getElementById('specs-table');
+                specsTable.innerHTML = '';
+                p.specs.forEach(row => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `<td>${row[0]}</td><td>${row[1]}</td>`;
+                    specsTable.appendChild(tr);
+                });
+            }
+        });
+
+        function changeImage(thumb) {
+            const main = document.getElementById('main-product-image');
+            main.src = thumb.src;
+            document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+        }
+    </script>
+</body>
+</html>

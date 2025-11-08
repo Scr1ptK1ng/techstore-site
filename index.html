@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="kk">
+<!-- 
+    📘 Главы 1-2 Metanit: Базовая структура HTML-документа
+    - DOCTYPE объявление для HTML5
+    - Мета-теги для кодировки и адаптивности
+    - Правильная структура head и body
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TechStore - Қазақстан бойынша техникалық жабдықтар мен гаджеттердің онлайн-дүкені">
+    <meta name="keywords" content="электроника, гаджеты, тышқан, сағат, техника">
+    <title>TechStore.kz - Электроника және Гаджеттер</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <!-- 
+        📘 Глава 5-6 Metanit: Семантические теги
+        - <header> для шапки сайта
+        - <nav> для навигационного меню
+        - <main> для основного контента
+    -->
+    <header>
+        <div class="container">
+            <h1><span class="logo-tech">Tech</span><span class="logo-store">Store</span></h1>
+            <p class="tagline">Сапалы техника - Сенімді сервис</p>
+            
+            <!-- 📘 Глава 3 Metanit: Списки (неупорядоченный список для навигации) -->
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Басты бет</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="contacts.html">Байланыс</a></li>
+                </ul>
+            </nav>
+            
+            <!-- 📘 Глава 4 Metanit: Формы (форма поиска) -->
+            <form action="search.html" method="get" class="search-form">
+                <input type="search" name="query" placeholder="Тауарды іздеу..." required aria-label="Поиск товаров">
+                <button type="submit" aria-label="Іздеу"><i class="fas fa-search"></i></button>
+            </form>
+            
+            <!-- 📘 Глава 13 Metanit: JavaScript - Переключатель темы -->
+            <button id="theme-toggle" class="theme-btn" aria-label="Тақырыпты ауыстыру">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Приветственная секция -->
+        <section class="hero">
+            <div class="container">
+                <h2>TechStore-ге қош келдіңіз! 🎉</h2>
+                <!-- 📘 Глава 2 Metanit: Параграфы и текстовое содержимое -->
+                <p>Қазақстан бойынша жылдам жеткізілетін техникалық жабдықтар мен гаджеттердің онлайн-дүкені. Біз сапа мен қызметті бағалаймыз!</p>
+                <a href="catalog.html" class="btn-primary">Каталогты қарау</a>
+            </div>
+        </section>
+
+        <!-- 📘 Глава 6 Metanit: Секции и статьи -->
+        <section class="products">
+            <div class="container">
+                <h2>Танымал тауарлар 🔥</h2>
+                
+                <!-- 📘 Глава 10-11 Metanit: Flexbox для размещения карточек -->
+                <div class="product-grid">
+                    <!-- 📘 Глава 6 Metanit: <article> для самостоятельных блоков контента -->
+                    <article class="product-card">
+                        <div class="product-image">
+                            <!-- 📘 Глава 2 Metanit: Изображения с alt-текстом -->
+                            <img src="https://resources.cdn-kaspi.kz/img/m/p/hb3/hc3/86367583338526.jpg?format=gallery-medium" alt="ZOWIE EC2-c қара тышқан">
+                            <span class="badge">Жаңа</span>
+                        </div>
+                        <div class="product-info">
+                            <h3>ZOWIE EC2-c қара тышқан</h3>
+                            <p class="product-description">Кәсіби киберспорт тышқаны, жоғары DPI сезімталдығымен</p>
+                            <p class="price">35 000 ₸</p>
+                            <a href="product.html?id=1" class="btn-secondary">Толығырақ</a>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://resources.cdn-kaspi.kz/img/m/p/pab/p76/19766853.jpg?format=gallery-medium" alt="VGN Dragonfly F1 Pro Max">
+                            <span class="badge hot">Хит</span>
+                        </div>
+                        <div class="product-info">
+                            <h3>VGN Dragonfly F1 Pro Max</h3>
+                            <p class="product-description">Сымсыз ойын тышқаны, ультражеңіл дизайнмен</p>
+                            <p class="price">35 000 ₸</p>
+                            <a href="product.html?id=2" class="btn-secondary">Толығырақ</a>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://resources.cdn-kaspi.kz/img/m/p/hf5/hed/64420698554398.jpg?format=gallery-medium" alt="Colmi p28 plus">
+                            <span class="badge sale">-20%</span>
+                        </div>
+                        <div class="product-info">
+                            <h3>Colmi P28 Plus ақылды сағат</h3>
+                            <p class="product-description">Фитнес-трекер және денсаулық мониторингі</p>
+                            <p class="price">15 000 ₸ <span class="old-price">18 750 ₸</span></p>
+                            <a href="product.html?id=3" class="btn-secondary">Толығырақ</a>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://resources.cdn-kaspi.kz/img/m/p/hfe/h76/86151118127134.jpg?format=gallery-medium" alt="Colmi p28 plus">
+                        </div>
+                        <div class="product-info">
+                            <h3>Colmi P28 Plus күміс</h3>
+                            <p class="product-description">Премиум дизайн, металл корпус</p>
+                            <p class="price">16 500 ₸</p>
+                            <a href="product.html?id=4" class="btn-secondary">Толығырақ</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Преимущества -->
+        <section class="features">
+            <div class="container">
+                <h2>Неге біз? 🌟</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-shipping-fast"></i>
+                        <h3>Жылдам жеткізу</h3>
+                        <p>1-2 күн ішінде Қазақстан бойынша</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Кепілдік</h3>
+                        <p>Барлық тауарларға ресми кепілдік</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-headset"></i>
+                        <h3>Қолдау 24/7</h3>
+                        <p>Тәулік бойы кеңес беру</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-credit-card"></i>
+                        <h3>Төлем әдістері</h3>
+                        <p>Kaspi, карта, қолма-қол</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 📘 Глава 6 Metanit: <footer> для подвала сайта -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>TechStore</h4>
+                    <p>Сапалы техника және гаджеттер 2020 жылдан бері</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Байланыс</h4>
+                    <p><i class="fas fa-phone"></i> +7 (777) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@techstore.kz</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Әлеуметтік желілер</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TechStore.kz. Барлық құқықтар қорғалған.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 📘 Глава 13 Metanit: JavaScript - Кнопка "Наверх" -->
+    <button id="scroll-top" class="scroll-top-btn" aria-label="Жоғары көтерілу">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- 📘 Глава 13 Metanit: Подключение внешнего JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>

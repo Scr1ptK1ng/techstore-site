@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Контакты TechStore - свяжитесь с нами">
+    <title>Байланыс - TechStore.kz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><span class="logo-tech">Tech</span><span class="logo-store">Store</span></h1>
+            <p class="tagline">Сапалы техника - Сенімді сервис</p>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Басты бет</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="contacts.html" class="active">Байланыс</a></li>
+                </ul>
+            </nav>
+            
+            <form action="search.html" method="get" class="search-form">
+                <input type="search" name="query" placeholder="Тауарды іздеу..." required>
+                <button type="submit" aria-label="Іздеу"><i class="fas fa-search"></i></button>
+            </form>
+            
+            <button id="theme-toggle" class="theme-btn" aria-label="Тақырыпты ауыстыру">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="contacts">
+            <div class="container">
+                <h2>Бізбен байланысыңыз 📞</h2>
+                
+                <div class="contacts-wrapper">
+                    <!-- Контактная информация -->
+                    <div class="contact-info">
+                        <h3>Байланыс ақпараты</h3>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Мекенжай</h4>
+                                <p>Астана қ., Мәңгілік Ел даңғылы, 55</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Телефон</h4>
+                                <p>+7 (777) 123-45-67</p>
+                                <p>+7 (701) 987-65-43</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>info@techstore.kz</p>
+                                <p>support@techstore.kz</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Жұмыс уақыты</h4>
+                                <p>Дүйсенбі - Жұма: 09:00 - 21:00</p>
+                                <p>Сенбі - Жексенбі: 10:00 - 20:00</p>
+                            </div>
+                        </div>
+
+                        <!-- 📘 Глава 4 Metanit: Таблица с режимом работы -->
+                        <h3 style="margin-top: 30px;">Жұмыс кестесі</h3>
+                        <table class="schedule-table">
+                            <thead>
+                                <tr>
+                                    <th>Күн</th>
+                                    <th>Уақыт</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Дүйсенбі</td>
+                                    <td>09:00 - 21:00</td>
+                                </tr>
+                                <tr>
+                                    <td>Сейсенбі</td>
+                                    <td>09:00 - 21:00</td>
+                                </tr>
+                                <tr>
+                                    <td>Сәрсенбі</td>
+                                    <td>09:00 - 21:00</td>
+                                </tr>
+                                <tr>
+                                    <td>Бейсенбі</td>
+                                    <td>09:00 - 21:00</td>
+                                </tr>
+                                <tr>
+                                    <td>Жұма</td>
+                                    <td>09:00 - 21:00</td>
+                                </tr>
+                                <tr>
+                                    <td>Сенбі</td>
+                                    <td>10:00 - 20:00</td>
+                                </tr>
+                                <tr>
+                                    <td>Жексенбі</td>
+                                    <td>10:00 - 20:00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 📘 Глава 4 Metanit: Форма обратной связи с валидацией -->
+                    <div class="contact-form-wrapper">
+                        <h3>Хабарлама жіберу</h3>
+                        <form id="contact-form" class="contact-form" novalidate>
+                            <div class="form-group">
+                                <label for="name">Аты-жөніңіз <span class="required">*</span></label>
+                                <input type="text" id="name" name="name" required minlength="2" maxlength="50" placeholder="Мысалы: Айгүл Нұрланқызы">
+                                <span class="error-message" id="name-error"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" required placeholder="example@mail.kz">
+                                <span class="error-message" id="email-error"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Телефон <span class="required">*</span></label>
+                                <input type="tel" id="phone" name="phone" required pattern="[+]?[0-9]{10,12}" placeholder="+7 (777) 123-45-67">
+                                <span class="error-message" id="phone-error"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject">Тақырып</label>
+                                <select id="subject" name="subject">
+                                    <option value="">Таңдаңыз...</option>
+                                    <option value="order">Тапсырыс туралы сұрақ</option>
+                                    <option value="product">Тауар туралы ақпарат</option>
+                                    <option value="delivery">Жеткізу туралы</option>
+                                    <option value="warranty">Кепілдік қызметі</option>
+                                    <option value="other">Басқа</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Хабарлама <span class="required">*</span></label>
+                                <textarea id="message" name="message" required minlength="10" maxlength="500" rows="5" placeholder="Сұрағыңызды жазыңыз..."></textarea>
+                                <span class="error-message" id="message-error"></span>
+                                <span class="char-count">0 / 500</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="agree" name="agree" required>
+                                    <span>Мен <a href="#" target="_blank">жеке деректерді өңдеу саясатымен</a> келісемін <span class="required">*</span></span>
+                                </label>
+                                <span class="error-message" id="agree-error"></span>
+                            </div>
+
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-paper-plane"></i> Жіберу
+                            </button>
+                        </form>
+                        
+                        <!-- 📘 Глава 13 Metanit: JavaScript - Модальное окно успеха -->
+                        <div id="success-modal" class="modal">
+                            <div class="modal-content">
+                                <span class="close-modal">&times;</span>
+                                <i class="fas fa-check-circle success-icon"></i>
+                                <h3>Рақмет! ✅</h3>
+                                <p>Сіздің хабарламаңыз сәтті жіберілді. Біз жақын арада жауап береміз!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>TechStore</h4>
+                    <p>Сапалы техника және гаджеттер 2020 жылдан бері</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Байланыс</h4>
+                    <p><i class="fas fa-phone"></i> +7 (777) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@techstore.kz</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Әлеуметтік желілер</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TechStore.kz. Барлық құқықтар қорғалған.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scroll-top" class="scroll-top-btn" aria-label="Жоғары көтерілу">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
